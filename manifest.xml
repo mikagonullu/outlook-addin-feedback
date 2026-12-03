@@ -9,11 +9,11 @@
   <ProviderName>Generic</ProviderName>
   <DefaultLocale>es-CL</DefaultLocale>
 
-  <DisplayName DefaultValue="Feedback"/>
-  <Description DefaultValue="Insertar widget de valoracion."/>
+  <DisplayName DefaultValue="Outlook Feedback Addin"/>
+  <Description DefaultValue="Addin para insertar widget de valoracion con conexion a API."/>
 
-  <IconUrl DefaultValue="./star.svg"/>
-  <HighResolutionIconUrl DefaultValue="./star.svg"/>
+  <IconUrl DefaultValue="https://mikagonullu.github.io/outlook-addin-feedback/star.png"/>
+  <HighResolutionIconUrl DefaultValue="https://mikagonullu.github.io/outlook-addin-feedback/star.png"/>
   <SupportUrl DefaultValue=""/>
 
   <AppDomains>
@@ -34,7 +34,7 @@
     <Form xsi:type="ItemEdit">
       <DesktopSettings>
         <SourceLocation
-          DefaultValue="https://<github_page>/taskpane.html"/>
+          DefaultValue="https://mikagonullu.github.io/outlook-addin-feedback/taskpane.html"/>
       </DesktopSettings>
     </Form>
   </FormSettings>
