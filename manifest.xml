@@ -2,19 +2,19 @@
 <OfficeApp
   xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
   xsi:type="MailApp">
 
   <Id>9d4c7c10-2e41-4d41-a82c-8b92b10a0001</Id>
-  <Version>1.0.0.0</Version>
+  <Version>1.0.1.0</Version>
   <ProviderName>Generic</ProviderName>
-  <DefaultLocale>es-CL</DefaultLocale>
+  <DefaultLocale>en-US</DefaultLocale>
 
   <DisplayName DefaultValue="Outlook Feedback Addin"/>
   <Description DefaultValue="Addin para insertar widget de valoracion con conexion a API."/>
 
   <IconUrl DefaultValue="https://mikagonullu.github.io/outlook-addin-feedback/star.png"/>
   <HighResolutionIconUrl DefaultValue="https://mikagonullu.github.io/outlook-addin-feedback/star.png"/>
-  <SupportUrl DefaultValue=""/>
 
   <AppDomains>
     <AppDomain>https://energen.cl</AppDomain>
@@ -46,4 +46,76 @@
   </Rule>
 
   <DisableEntityHighlighting>false</DisableEntityHighlighting>
+
+
+<VersionOverrides
+  xmlns="http://schemas.microsoft.com/office/mailappversionoverrides"
+  xsi:type="VersionOverridesV1_0">
+
+  <Requirements>
+    <bt:Sets DefaultMinVersion="1.3">
+      <bt:Set Name="Mailbox"/>
+    </bt:Sets>
+  </Requirements>
+
+  <Hosts>
+    <Host xsi:type="MailHost">
+      <DesktopFormFactor>
+
+        <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+          <OfficeTab id="TabDefault">
+
+            <Group id="FeedbackGroup">
+              <Label resid="GroupLabel"/>
+
+              <Control xsi:type="Button" id="InsertFeedbackButton">
+                <Label resid="ButtonLabel"/>
+
+                <Supertip>
+                  <Title resid="ButtonTitle"/>
+                  <Description resid="ButtonDescription"/>
+                </Supertip>
+
+                <Icon>
+                  <bt:Image size="16" resid="Icon16"/>
+                  <bt:Image size="32" resid="Icon32"/>
+                  <bt:Image size="80" resid="Icon80"/>
+                </Icon>
+
+                <Action xsi:type="ShowTaskpane">
+                  <SourceLocation resid="TaskpaneUrl"/>
+                </Action>
+              </Control>
+            </Group>
+
+          </OfficeTab>
+        </ExtensionPoint>
+
+      </DesktopFormFactor>
+    </Host>
+  </Hosts>
+
+  <Resources>
+    <bt:Images>
+      <bt:Image id="Icon16" DefaultValue="https://mikagonullu.github.io/outlook-addin-feedback/star.png"/>
+      <bt:Image id="Icon32" DefaultValue="https://mikagonullu.github.io/outlook-addin-feedback/star.png"/>
+      <bt:Image id="Icon80" DefaultValue="https://mikagonullu.github.io/outlook-addin-feedback/star.png"/>
+    </bt:Images>
+
+    <bt:Urls>
+      <bt:Url id="TaskpaneUrl" DefaultValue="https://mikagonullu.github.io/outlook-addin-feedback/taskpane.html"/>
+    </bt:Urls>
+
+    <bt:ShortStrings>
+      <bt:String id="GroupLabel" DefaultValue="Feedback"/>
+      <bt:String id="ButtonLabel" DefaultValue="Insert Feedback"/>
+      <bt:String id="ButtonTitle" DefaultValue="Insert Feedback Widget"/>
+    </bt:ShortStrings>
+
+    <bt:LongStrings>
+      <bt:String id="ButtonDescription" DefaultValue="Open the feedback widget."/>
+    </bt:LongStrings>
+  </Resources>
+
+</VersionOverrides>
 </OfficeApp>
