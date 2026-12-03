@@ -1,28 +1,35 @@
-Office.onReady(() => {
-    await accessToken = authenticate()
-    const response = await fetch("https://www.energen.cl/api/feedback/uuid", { method: "GET",
-		headers: {
-			"Authorization": `Bearer ${accessToken}`,
-			"Accept": "application/json"
-    	}
-    });
-    if (!response.ok) {
-      throw new Error(`API error: ${response.status}`);
-    }
+Office.onReady(async () => {
 
-	const decoder = new TextDecoder('utf-8');
-	var api_resp = "";
-	for await (const chunk of response.body) {
-		api_resp += decoder.decode(chunk, { stream: true });
-	}
-	try { api_resp_j = JSON.parse(api_resp); } catch (err) { throw new Error('Error in JSON parsing of API response'); }
-	uuid = api_resp_j.uuid;
-    
     const button = document.getElementById("insertButton");
     button.disabled = false;
   
     button.addEventListener("click", insertWidget);
 });
+
+
+async function api_request() {
+    const accessToken = await authenticate()
+
+	const param1 = document.getElementById("param1").value.trim();
+	const param2 = document.getElementById("param2").value.trim();
+	const param3 = document.getElementById("param3").value.trim();
+    const response = await fetch("https://www.energen.cl/api/feedback/uuid", { method: "POST",
+		headers: {
+			"Authorization": `Bearer ${accessToken}`,
+			"Accept": "application/json",
+			"Content-Type": "application/json"
+    	},
+		body: JSON.stringify({
+			param1,param2,param3
+		})
+    });
+    if (!response.ok) {
+      throw new Error(`API error: ${response.status}`);
+    }
+
+	const apiResponse = await response.json();
+	return apiResponse.uuid;
+}
 
 async function authenticate() {
     try {
@@ -35,20 +42,22 @@ async function authenticate() {
         return accessToken;
     } catch (error) {
         console.error("La autenticacion ha fallado:", error);
+		throw error;
     }
 }
 
-function insertWidget() {
-  const param1 = document.getElementById("param1").value.trim();
-  const param2 = document.getElementById("param2").value.trim();
-  const param3 = document.getElementById("param3").value.trim();
-
+async function insertWidget() {
   const status = document.getElementById("status");
 
+  try {
+    const uuid = await api_request();
+  } catch (err) {
+    console.error(err);
+    status.textContent = 'Error: ' + error.message;
+    button.disabled = false;
+  }
+
   const params = new URLSearchParams({
-    token: param1,
-    campaign: param2,
-    customer: param3,
 	uuid: uuid
   });
 
@@ -85,7 +94,7 @@ function insertWidget() {
                    font-size:18px;
                    font-weight:bold;
                    padding-bottom:12px;">
-          ¿Como evaluarías nuestro servicio?
+          ¿Cómo evaluarías nuestro servicio?
         </td>
       </tr>
       <tr>
