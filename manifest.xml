@@ -27,6 +27,7 @@
   <Requirements>
     <Sets>
       <Set Name="Mailbox" MinVersion="1.3"/>
+      <Set Name="IdentityAPI" MinVersion="1.3"/>
     </Sets>
   </Requirements>
 
@@ -116,6 +117,16 @@
       <bt:String id="ButtonDescription" DefaultValue="Open the feedback widget."/>
     </bt:LongStrings>
   </Resources>
+
+	<WebApplicationInfo>
+	  <Id>a1bf40cb-f5bd-466f-b49a-3dfedd3ddceb</Id>
+	  <Resource>api://a1bf40cb-f5bd-466f-b49a-3dfedd3ddceb</Resource>
+	  <Scopes>
+		<Scope>openid</Scope>
+		<Scope>profile</Scope>
+		<Scope>email</Scope>
+	  </Scopes>
+	</WebApplicationInfo>
 
 </VersionOverrides>
 </OfficeApp>
