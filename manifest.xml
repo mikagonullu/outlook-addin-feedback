@@ -1,0 +1,51 @@
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:type="MailApp">
+
+  <Id>9d4c7c10-2e41-4d41-a82c-8b92b10a0001</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Energen</ProviderName>
+  <DefaultLocale>es-CL</DefaultLocale>
+
+  <DisplayName DefaultValue="Energen Feedback"/>
+  <Description DefaultValue="Insert Energen rating widget."/>
+
+  <IconUrl DefaultValue="https://YOUR-HOST/icon.png"/>
+  <HighResolutionIconUrl DefaultValue="https://YOUR-HOST/icon.png"/>
+  <SupportUrl DefaultValue="https://energen.cl"/>
+
+  <AppDomains>
+    <AppDomain>https://energen.cl</AppDomain>
+  </AppDomains>
+
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.3"/>
+    </Sets>
+  </Requirements>
+
+  <FormSettings>
+    <Form xsi:type="ItemEdit">
+      <DesktopSettings>
+        <SourceLocation
+          DefaultValue="https://YOUR-HOST/taskpane.html"/>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+
+  <Permissions>ReadWriteItem</Permissions>
+
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Edit"/>
+  </Rule>
+
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+</OfficeApp>
