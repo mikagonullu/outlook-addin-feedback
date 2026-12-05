@@ -4,9 +4,6 @@ import {
   InteractionRequiredAuthError
 } from "@azure/msal-browser";
 
-const CLIENT_ID = "YOUR_CLIENT_ID";
-
-let msalInstance = null;
 
 export async function initializeAuth() {
   if (!msalInstance) {
@@ -26,8 +23,7 @@ export async function initializeAuth() {
   return msalInstance;
 }
 
-export async function getAccessToken() {
-  const msal = await initializeAuth();
+export async function getAccessToken(scopes, msal) {
   const request = {
     scopes
   };

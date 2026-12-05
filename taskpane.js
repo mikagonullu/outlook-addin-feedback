@@ -11,9 +11,11 @@ Office.onReady(async () => {
 
 async function api_request() {
 
+	const msalInstance = initializeAuth();
+	
 	const accessToken = await getAccessToken([
 		"api://da8a2bde-42f4-43b2-a27c-a194ac1e1b75/access_as_user"
-	]);
+	], msalInstance);
 
 	const param1 = document.getElementById("param1").value.trim();
 	const param2 = document.getElementById("param2").value.trim();
