@@ -19,7 +19,6 @@ async function api_request() {
 
 	const param1 = document.getElementById("param1").value.trim();
 	const param2 = document.getElementById("param2").value.trim();
-	const param3 = document.getElementById("param3").value.trim();
     const response = await fetch("https://www.energen.cl/api/feedback/uuid", { method: "POST",
 		headers: {
 			"Authorization": `Bearer ${accessToken}`,
@@ -27,7 +26,7 @@ async function api_request() {
 			"Content-Type": "application/json"
     	},
 		body: JSON.stringify({
-			param1,param2,param3
+			param1,param2
 		})
     });
     if (!response.ok) {
