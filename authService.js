@@ -2,7 +2,8 @@
 import {
   createNestablePublicClientApplication,
   InteractionRequiredAuthError
-} from "@azure/msal-browser";
+} from "./js/msal-browser.min.js";
+
 
 
 export async function initializeAuth() {
