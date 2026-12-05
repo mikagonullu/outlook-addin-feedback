@@ -12,9 +12,6 @@ export async function initializeAuth() {
         auth: {
           clientId: "57d79841-c21d-4d38-bdb1-52c89dd96d83",
           authority: "https://login.microsoftonline.com/common"
-        },
-        cache: {
-          cacheLocation: "localStorage"
         }
       });
   return msalInstance;
