@@ -2,7 +2,7 @@
 import {
   createNestablePublicClientApplication,
   InteractionRequiredAuthError
-} from "./js/msal-browser.min.js";
+} from "./js/msal-browser.js";
 
 
 
