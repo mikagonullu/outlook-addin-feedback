@@ -11,7 +11,7 @@ Office.onReady(async () => {
 
 async function api_request() {
 
-	const msalInstance = initializeAuth();
+	const msalInstance = await initializeAuth();
 	
 	const accessToken = await getAccessToken([
 		"api://da8a2bde-42f4-43b2-a27c-a194ac1e1b75/access_as_user"
