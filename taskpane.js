@@ -1,5 +1,7 @@
-Office.onReady(async () => {
 
+import { getAccessToken, initializeAuth } from "./authService.js";
+
+Office.onReady(async () => {
     const button = document.getElementById("insertButton");
     button.disabled = false;
   
@@ -8,7 +10,10 @@ Office.onReady(async () => {
 
 
 async function api_request() {
-    const accessToken = await authenticate()
+
+	const accessToken = await getAccessToken([
+		"api://da8a2bde-42f4-43b2-a27c-a194ac1e1b75/access_as_user"
+	]);
 
 	const param1 = document.getElementById("param1").value.trim();
 	const param2 = document.getElementById("param2").value.trim();
@@ -29,21 +34,6 @@ async function api_request() {
 
 	const apiResponse = await response.json();
 	return apiResponse.uuid;
-}
-
-async function authenticate() {
-    try {
-        const accessToken = await Office.auth.getAccessToken({
-            allowSignInPrompt: true,
-            allowConsentPrompt: true
-        });
-        console.log("Autenticacion exitosa");
-
-        return accessToken;
-    } catch (error) {
-        console.error("La autenticacion ha fallado:", error);
-		throw error;
-    }
 }
 
 async function insertWidget() {

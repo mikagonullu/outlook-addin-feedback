@@ -6,18 +6,20 @@
   xsi:type="MailApp">
 
   <Id>9d4c7c10-2e41-4d41-a82c-8b92b10a0001</Id>
-  <Version>1.0.1.0</Version>
+  <Version>1.0.0.0</Version>
   <ProviderName>Generic</ProviderName>
-  <DefaultLocale>en-US</DefaultLocale>
+  <DefaultLocale>es-CL</DefaultLocale>
 
   <DisplayName DefaultValue="Outlook Feedback Addin"/>
   <Description DefaultValue="Addin para insertar widget de valoracion con conexion a API."/>
 
   <IconUrl DefaultValue="https://mikagonullu.github.io/outlook-addin-feedback/star-64.png"/>
   <HighResolutionIconUrl DefaultValue="https://mikagonullu.github.io/outlook-addin-feedback/star-128.png"/>
+  <SupportUrl DefaultValue="https://github.com/mikagonullu/outlook-addin-feedback"/>
 
   <AppDomains>
     <AppDomain>https://energen.cl</AppDomain>
+    <AppDomain>https://www.energen.cl</AppDomain>
   </AppDomains>
 
   <Hosts>
@@ -50,9 +52,8 @@
 
 
 <VersionOverrides
-  xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1"
-  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
-  xsi:type="VersionOverridesV1_1">
+  xmlns="http://schemas.microsoft.com/office/mailappversionoverrides"
+  xsi:type="VersionOverridesV1_0">
 
   <Hosts>
     <Host xsi:type="MailHost">
@@ -113,15 +114,6 @@
     </bt:LongStrings>
   </Resources>
 
-	<WebApplicationInfo>
-	  <Id>57d79841-c21d-4d38-bdb1-52c89dd96d83</Id>
-	  <Resource>api://57d79841-c21d-4d38-bdb1-52c89dd96d83/access_as_user</Resource>
-	  <Scopes>
-		<Scope>openid</Scope>
-		<Scope>profile</Scope>
-		<Scope>email</Scope>
-	  </Scopes>
-	</WebApplicationInfo>
 
 </VersionOverrides>
 </OfficeApp>
