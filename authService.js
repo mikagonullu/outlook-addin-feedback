@@ -2,7 +2,7 @@
 import {
   createNestablePublicClientApplication,
   InteractionRequiredAuthError
-} from "./js/msal-browser.js";
+} from "@azure/msal-browser";
 
 
 
@@ -11,9 +11,8 @@ export async function initializeAuth() {
     msalInstance =
       await createNestablePublicClientApplication({
         auth: {
-          clientId: CLIENT_ID,
-          authority:
-            "https://login.microsoftonline.com/common"
+          clientId: "57d79841-c21d-4d38-bdb1-52c89dd96d83",
+          authority: "https://login.microsoftonline.com/common"
         },
         cache: {
           cacheLocation: "localStorage"
