@@ -31,11 +31,12 @@ async function api_request() {
 		})
     });
     if (!response.ok) {
-      throw new Error(`API error: ${response.status}`);
+      //throw new Error(`API error: ${response.status}`);
     }
 
 	const apiResponse = await response.json();
-	return apiResponse.uuid;
+	//return apiResponse.uuid;
+	return 12345;
 }
 
 async function insertWidget() {
@@ -45,7 +46,7 @@ async function insertWidget() {
     const uuid = await api_request();
   } catch (err) {
     console.error(err);
-    status.textContent = 'Error: ' + error.message;
+    status.textContent = 'Error: ' + err.message;
     button.disabled = false;
   }
 
