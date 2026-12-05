@@ -7,7 +7,6 @@ import {
 
 
 export async function initializeAuth() {
-  if (!msalInstance) {
     msalInstance =
       await createNestablePublicClientApplication({
         auth: {
@@ -18,8 +17,6 @@ export async function initializeAuth() {
           cacheLocation: "localStorage"
         }
       });
-  }
-
   return msalInstance;
 }
 
