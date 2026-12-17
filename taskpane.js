@@ -1,8 +1,10 @@
 
 import { getAccessToken, initializeAuth } from "./authService.js";
 
+const button = document.getElementById("insertButton");
+
 Office.onReady(async () => {
-    const button = document.getElementById("insertButton");
+    //const button = document.getElementById("insertButton");
     button.disabled = false;
   
     button.addEventListener("click", insertWidget);
@@ -30,12 +32,11 @@ async function api_request() {
 		})
     });
     if (!response.ok) {
-      //throw new Error(`API error: ${response.status}`);
+      throw new Error(`API error: ${response.status}`);
     }
 
 	const apiResponse = await response.json();
-	//return apiResponse.uuid;
-	return 12345;
+	return apiResponse.uuid;
 }
 
 async function insertWidget() {
