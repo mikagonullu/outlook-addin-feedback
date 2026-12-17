@@ -17,16 +17,16 @@ async function api_request() {
 		"api://da8a2bde-42f4-43b2-a27c-a194ac1e1b75/access_as_user"
 	], msalInstance);
 
-	const param1 = document.getElementById("param1").value.trim();
-	const param2 = document.getElementById("param2").value.trim();
-    const response = await fetch("https://www.energen.cl/api/feedback/uuid", { method: "POST",
+	const param_nombre = document.getElementById("param_nombre").value.trim();
+	const param_cc = document.getElementById("param_cc").value.trim();
+    const response = await fetch("https://api.energen.cl/feedback/uuid", { method: "POST",
 		headers: {
 			"Authorization": `Bearer ${accessToken}`,
 			"Accept": "application/json",
 			"Content-Type": "application/json"
     	},
 		body: JSON.stringify({
-			param1,param2
+			param_nombre,param_cc
 		})
     });
     if (!response.ok) {
@@ -57,7 +57,7 @@ async function insertWidget() {
 
   for (let score = 1; score <= 5; score++) {
     const url = new URL(
-      "https://energen.cl/api/feedback/submit"
+      "https://api.energen.cl/feedback/submit"
     );
 
     url.search = new URLSearchParams({
