@@ -43,8 +43,9 @@ async function api_request() {
 async function insertWidget() {
   const status = document.getElementById("status");
 
+  let uuid;
   try {
-    const uuid = await api_request();
+    uuid = await api_request();
   } catch (err) {
     console.error(err);
     status.textContent = 'Error: ' + err.message;
