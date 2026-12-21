@@ -48,7 +48,11 @@ async function api_request() {
 async function insertWidget() {
   const status = document.getElementById("status");
 
+  if (button.disabled) return;
   button.disabled = true;
+
+  const startTime = Date.now();
+
   let uuid;
   try {
     uuid = await api_request();
@@ -57,7 +61,14 @@ async function insertWidget() {
     status.textContent = 'Error: ' + err.message;
     button.disabled = false;
   } finally {
-	button.disabled = false;
+
+        // Ensure button stays disabled for at least 15 seconds
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, 15000 - elapsed);
+
+        setTimeout(() => {
+            button.disabled = false;
+        }, remaining);
   }
 
   const params = new URLSearchParams({
