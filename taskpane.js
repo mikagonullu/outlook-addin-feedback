@@ -11,6 +11,48 @@ Office.onReady(async () => {
 });
 
 
+async function api_request_with_retry(totalTimeout = 60000) {
+
+    const startTime = Date.now();
+    let lastError;
+
+    while (Date.now() - startTime < totalTimeout) {
+
+        try {
+            console.log("Attempting API request...");
+
+            const uuid = await api_request();
+
+            if (!uuid) {
+                throw new Error("API returned an empty UUID");
+            }
+
+            return uuid;
+
+        } catch (err) {
+
+            lastError = err;
+            console.warn("API attempt failed:", err);
+
+            // Check remaining time
+            const elapsed = Date.now() - startTime;
+            const remaining = totalTimeout - elapsed;
+
+            if (remaining <= 0) break;
+
+            // Wait 3 seconds, or whatever time remains
+            await new Promise(resolve =>
+                setTimeout(resolve, Math.min(3000, remaining))
+            );
+        }
+    }
+
+    throw new Error(
+        `API request timed out after 60 seconds. Last error: ${lastError?.message || "Unknown error"}`
+    );
+}
+
+
 async function api_request() {
 
 	const msalInstance = await initializeAuth();
@@ -55,11 +97,12 @@ async function insertWidget() {
 
   let uuid;
   try {
-    uuid = await api_request();
+    //uuid = await api_request();
+    uuid = await api_request_with_retry(60000);
   } catch (err) {
     console.error(err);
     status.textContent = 'Error: ' + err.message;
-    button.disabled = false;
+    // button.disabled = false;
   } finally {
 
         // Ensure button stays disabled for at least 15 seconds
