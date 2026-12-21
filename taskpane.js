@@ -37,6 +37,11 @@ async function api_request() {
     }
 
 	const apiResponse = await response.json();
+
+	// Validar UUID
+    if (!apiResponse || typeof apiResponse.uuid !== "string" || !apiResponse.uuid.trim()) {
+        throw new Error("API error: UUID no recibida correctamente.");
+    }
 	return apiResponse.uuid;
 }
 
