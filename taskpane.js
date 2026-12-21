@@ -48,6 +48,7 @@ async function api_request() {
 async function insertWidget() {
   const status = document.getElementById("status");
 
+  button.disabled = true;
   let uuid;
   try {
     uuid = await api_request();
@@ -55,6 +56,8 @@ async function insertWidget() {
     console.error(err);
     status.textContent = 'Error: ' + err.message;
     button.disabled = false;
+  } finally {
+	button.disabled = false;
   }
 
   const params = new URLSearchParams({
