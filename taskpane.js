@@ -104,6 +104,7 @@ async function insertWidget() {
     console.error(err);
     status.textContent = 'Error: ' + err.message;
     // button.disabled = false;
+	return
   } finally {
 
         // Ensure button stays disabled for at least 15 seconds
